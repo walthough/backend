@@ -10,7 +10,7 @@ Content-Type: application/json
 
 ####
 
-PUT http://localhost:3001/movies/12
+PUT http://localhost:3001/movies/17
 Content-Type: application/json
 
 {
@@ -21,7 +21,7 @@ Content-Type: application/json
 
 
 ####
-PATCH http://localhost:3001/movies/12
+PATCH http://localhost:3001/movies/17
 Content-Type: application/json
 
 {
@@ -30,14 +30,35 @@ Content-Type: application/json
 
 ###
 
-PATCH http://localhost:3001/movies/6
+PATCH http://localhost:3001/movies/17
 Content-Type: application/json
 
 {}
 
 ### Delete
-DELETE http://localhost:3001/movies/12
+DELETE http://localhost:3001/movies/17
 
 #### GET
 
 GET http://localhost:3001/movies
+
+### Wrong data type — expect 400
+POST http://localhost:3001/movies
+Content-Type: application/json
+
+{
+    "title": 123,
+    "director": "Test Director",
+    "year": 2016
+}
+
+### Unknown field — expect 400
+POST http://localhost:3001/movies
+Content-Type: application/json
+
+{
+    "title": "Test Movie",
+    "director": "Test Director",
+    "year": 2016,
+    "genre": "Comedy"
+}
