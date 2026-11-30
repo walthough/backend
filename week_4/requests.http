@@ -14,13 +14,14 @@ PUT http://localhost:3001/movies/6
 Content-Type: application/json
 
 {
-    "title": "Cars (test)",
-    "year": 2003
+    "title": "Cars",
+    "director": "Michael Bay",
+    "year": 2004
 }
 
 
 ####
-PATCH http://localhost:3001/movies/5
+PATCH http://localhost:3001/movies/6
 Content-Type: application/json
 
 {
