@@ -1,5 +1,6 @@
 ﻿POST http://localhost:3001/movies
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
 
 {
     "title": "Cars",
@@ -36,7 +37,9 @@ Content-Type: application/json
 {}
 
 ### Delete
-DELETE http://localhost:3001/movies/17
+DELETE http://localhost:3001/movies/2
+Authorization: Bearer {{login.response.body.$.token}}
+
 
 #### GET
 
@@ -52,7 +55,7 @@ Content-Type: application/json
     "year": 2016
 }
 
-### Unknown field — expect 400
+### Unknown field 
 POST http://localhost:3001/movies
 Content-Type: application/json
 
@@ -61,4 +64,25 @@ Content-Type: application/json
     "director": "Test Director",
     "year": 2016,
     "genre": "Comedy"
+}
+
+### Auth example
+POST http://localhost:3001/auth/register
+Content-Type: application/json
+
+{
+    "email": "wally2@example.com",
+    "password": "wally"
+}
+
+
+
+### Login test
+# @name login
+POST http://localhost:3001/auth/login
+Content-Type: application/json
+
+{
+    "email": "waasdlly@example.com",
+    "password": "wally"
 }

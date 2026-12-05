@@ -5,6 +5,7 @@ import pool from "./db.js";
 import movieRouter from "./routes/movies.js";
 import notFoundHandler from "./middleware/notFoundHandler.js";
 import errorHandler from "./middleware/errorHandler.js";
+import authRouter from "./routes/auth.js";
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.listen(port, () => {
 });
 
 app.use("/movies", movieRouter);
+app.use("/auth", authRouter)
 
 app.get("/health/database", async (req, res, next) => {
     try {
@@ -40,3 +42,4 @@ app.get("/health/database", async (req, res, next) => {
 
 app.use(notFoundHandler);
 app.use(errorHandler);
+
