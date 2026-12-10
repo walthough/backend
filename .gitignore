@@ -1,2 +1,8 @@
 
 *.docx
+node_modules/
+__pycache__/
+.venv/
+.env
+/week_3/fastapi-movies.zip
+/week_4/output/

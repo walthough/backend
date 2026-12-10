@@ -1,3 +1,5 @@
+-- Coursework reset script. Running it deletes all existing movie rows.
+-- For local API setup, use schema.sql and optionally seed.sql.
 DROP TABLE IF EXISTS movies;
 
 CREATE TABLE movies (
