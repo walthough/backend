@@ -83,6 +83,9 @@ POST http://localhost:3001/auth/login
 Content-Type: application/json
 
 {
-    "email": "waasdlly@example.com",
+    "email": "wally2@example.com",
     "password": "wally"
 }
+
+### health check
+GET /health/database
